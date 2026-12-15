@@ -1,5 +1,13 @@
 # Changelog (triber, public site)
-Version lives in `<meta name="app-version">` in index.html and shows in the footer. Bump it with every release and add a line here.
+Version lives in `<meta name="app-version">` in index.html and shows in the footer. Bump it with every release, bump `config.js?v=`, set the same number in `version.json` (the page reloads itself when they differ), and add a line here.
+
+## 1.20.0 — 2026-12-14
+- **Picks up where you stopped.** Your place in every mix is saved on this device every few seconds and whenever playback stops: you pause, another app or a phone call takes the sound, you close the page, or the browser crashes. Next visit opens the last mix with "You stopped at 47:13 · track name" and **Play from 47:13** or **Start over**.
+- **Share the exact second or a track.** Share now opens a small menu: the whole mix, **from the second you are at**, or **this track**. Every tracklist row and every search result has its own link button. Links look like `?mix=ID&t=2833` (also accepts `t=47:13` or `t=47m13s`) and open on that second, showing the track name.
+- **Track search.** "Search mixes or tracks" now really searches every published tracklist (all words must match) and lists the hits with their mix and time; tap one to play from there.
+- **Always fresh.** The page checks `version.json` (never cached) on load, when you come back to the tab and every 30 minutes. When a new version is out it clears the browser's stored copies and reloads; if music is playing it shows an **Update** button instead of cutting the song. Your place in the mix, EQ and presets are kept.
+- **Listening detail for the back office** (needs `supabase/009_listener_drill.sql` in triberabo; without it nothing breaks): device type, OS, browser, in-app browser (WhatsApp, Instagram, Facebook, TikTok …), language, time zone and screen size, where the listen started (shared link, track search, resume), which seconds were heard, and how each stretch ended (pause, another app, page hidden, seek, end). No IP address, no name. Off with `detail: false` in `config.js`, and skipped when the browser sends Do Not Track or Global Privacy Control. A one-line note in the footer says so.
+- Listen bar (read-aloud) added under the footer, so it never covers the player.
 
 ## 1.19.0 — 2026-11-24
 - **EQ: save your own presets.** Set the sliders, press **Save as…**, name it, and it joins the Preset list under **My presets** (up to 20, kept on this device, each remembers the 3-, 7- and 12-band settings). Saving under an existing name updates it; **Delete** (press twice to confirm) removes it. Built-in names are protected.
